@@ -21,18 +21,43 @@ gem install gosu -v 0.7
 To build a game with MiniGL, you must create a class which inherits from `Gosu::Window` and implement some methods like in the example below:
 
 ```ruby
+require 'minigl'
+include AGL
+
 class MyGame < Gosu::Window
   def initialize
     super 800, 600, false # creating a 800 x 600 window, not full screen
-    Game.initialize       # initializing the MiniGL functionalities
+    Game.initialize self  # initializing the MiniGL functionalities for this window
   end
-  
+
   def update
     # game logic here
   end
-  
+
   def draw
     # drawing logic here
   end
 end
+
+game = MyGame.new
+game.show
 ```
+
+By running the code above, you should see a 800 x 600 window completely filled with black. Note the `include AGL` in the beginning of the file. It is recommended to include this module so you can refer easily to the MiniGL classes (yes, the main MiniGL namespace is "AGL", for historical reasons, I'd say). In this example, the only class from the `AGL` module is `Game`.
+
+### Drawing an Image
+
+OK, a black window isn't properly a game, so let's add something to it. Loading and drawing images with MiniGL is pretty easy, but it requires that your project follows a certain directory hierarchy. Basically, in the same directory as the executable ruby file, you should place a directory called "data". Inside of "data", you must create a directory for each type of resource, i.e., images, sounds, fonts, etc. For images, the directory must be named "img"; for sound effects, it must be "sound/se"; and for songs, it must be "sound/bgm". The example below illustrates a possible directory hierarchy for a MiniGL project:
+
+.
+|- game.rb
+|- data
+   |- img
+      |- img1.png
+      |- img2.png
+   |- sound
+      |- se
+         |- se1.wav
+      |- bgm
+         |- bgm1.ogg
+
