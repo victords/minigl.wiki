@@ -2,6 +2,8 @@ Welcome to the MiniGL wiki!
 
 # Getting started with MiniGL
 
+MiniGL aims for a fast **2D game** development with Ruby. So let's go through a fast tutorial on how to get a game running with MiniGL.
+
 ## Installation
 
 MiniGL is available from RubyGems, so all you will need to do is:
@@ -81,7 +83,7 @@ end
 ```
 
 That's it! Some points to be observed:
-  * If you want to use subdirectories inside of "img" to better organize your images, then all you need to do to access files in the subdirectory is to pass the argument to `Res.img` with underscores replacing each "/" in the path to the file. For example, to load the file "img/sprite/1.png", you would write:
+* If you want to use subdirectories inside of "img" to better organize your images, then all you need to do to access files in the subdirectory is to pass the argument to `Res.img` with underscores replacing each "/" in the path to the file. For example, to load the file "img/sprite/1.png", you would write:
 
 ```ruby
 @img = Res.img :sprite_1
@@ -89,4 +91,23 @@ That's it! Some points to be observed:
 
 Please note that this implies that your file names must not have underscores.
 
-  * When drawing an image, three coordinates are given, x, y and z. The top left corner represents x = 0 and y = 0. The x coordinate raises from left to right and y raises from top to bottom. The z coordinate defines the order in which images are painted, so images with higher z indices will cover images with lower z indices. If two images are drawn in the same z coordinate, the order of drawing is the same as of the calls to the `draw` method.
+* When drawing an image, three coordinates are given, x, y and z. The top left corner represents x = 0 and y = 0. The x coordinate raises from left to right and y raises from top to bottom. The z coordinate defines the order in which images are painted, so images with higher z indices will cover images with lower z indices. If two images are drawn in the same z coordinate, the order of drawing is the same as of the calls to the `draw` method.
+
+### Resource Management
+
+You might be wondering what is that `Res` thing that we use for loading images. It is actually a class which takes care of loading and unloading not only images but other types of resources, like sounds (and in the future, maybe, fonts too). Most of its methods have some parameters with default values, so let's take a look at the ones related to images:
+
+```ruby
+# Inside of the Res class...
+def self.img id, global = false, tileable = false, ext = ".png"
+  ...
+end
+```
+
+The first parameter, `id`, is that symbol representing the path to the image, relative to the "data/img" directory.
+
+`global` is more related to the resource management purposes: one of the advantages of using `Res` rather than loading images in the "gosu" way, is that when you ask to load an image that has already been loaded, it doesn't do all the processing again, it just returns a reference to the previously loaded image. But suppose you have a game with various stages, each stage with a different scenario and different creatures. You might not want the sprites for those "specific" creatures to be in memory during the whole execution time of the game. So, when the player leaves the stage, you call `Res.clear` and all non-global images will be released. Images loaded with `global` set to `true` - a good example for that are elements of the game interface, like buttons or cursors -, though, will remain in memory.
+
+The `tileable` parameter basically encapsulates an option provided by Gosu. When you want an image to be used as tiles, i.e., you will draw this image many times, sibe by side, then you will want to set `tileable` to `true`. This is **not** exactly the same as loading a **tileset**, which we will cover later.
+
+Finally, the `ext` parameter represents the extension for the file being loaded (note that you didn't need to provide it in the symbol). The default is PNG because it's the most common format that supports alpha (opacity), and most sprites in a game will make use of that. For backgrounds, though, you might want to load some JPGs, so you just need to go a little further in the method call.
