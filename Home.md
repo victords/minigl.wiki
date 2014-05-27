@@ -95,7 +95,7 @@ Please note that this implies that your file names must not have underscores.
 
 ### Resource Management
 
-You might be wondering what is that `Res` thing that we use for loading images. It is actually a class which takes care of loading and unloading not only images but other types of resources, like sounds (and in the future, maybe, fonts too). Most of its methods have some parameters with default values, so let's take a look at the ones related to images:
+You might be wondering what is that `Res` thing that we use for loading images. It is actually a class (from the `AGL` namespace) which takes care of loading and unloading not only images but other types of resources, like sounds (and in the future, maybe, fonts too). Most of its methods have some parameters with default values, so let's take a look at the ones related to images:
 
 ```ruby
 # Inside of the Res class...
@@ -111,3 +111,35 @@ The first parameter, `id`, is that symbol representing the path to the image, re
 The `tileable` parameter basically encapsulates an option provided by Gosu. When you want an image to be used as tiles, i.e., you will draw this image many times, sibe by side, then you will want to set `tileable` to `true`. This is **not** exactly the same as loading a **tileset**, which we will cover later.
 
 Finally, the `ext` parameter represents the extension for the file being loaded (note that you didn't need to provide it in the symbol). The default is PNG because it's the most common format that supports alpha (opacity), and most sprites in a game will make use of that. For backgrounds, though, you might want to load some JPGs, so you just need to go a little further in the method call.
+
+### User Input
+
+Now that we have drawn our image, let's make the game a bit more interactive (actually, it is not interactive at all by this moment). You can easily handle user input from the mouse and keyboard with MiniGL (and a joystick module is under construction...). All you need is to use the methods from the `KB` and `Mouse` classes (again, from `AGL`).
+
+First, let's say you want to move the image according to the arrow keys pressed by the user. We will need variables for the x and y coordinates, and we'll change those variables as the keys are pressed. Look:
+
+```ruby
+class MyGame ...
+  def initialize
+    ...
+    @x = 0
+    @y = 0
+  end
+  
+  def update
+    KB.update
+    @y -= 1 if KB.key_down? Gosu::KbUp
+    @x += 1 if KB.key_down? Gosu::KbRight
+    @y += 1 if KB.key_down? Gosu::KbDown
+    @x -= 1 if KB.key_down? Gosu::KbLeft
+  end
+  
+  def draw
+    @img.draw @x, @y, 0
+  end
+end
+```
+
+We added just seven lines and now the player freely controls the position of the image! Notice the following:
+* You must call `KB.update` to have the keyboard events refreshed in every frame.
+* The parameter for the `key_down?` method (and other methods of `KB` that we will see later) is a constant declared in the Gosu namespace. I didn't change that because there are lots of constants like that, and I felt it would be a waste of memory with little gain. You may include the Gosu namespace as well, to make it easier to type.
