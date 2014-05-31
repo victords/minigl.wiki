@@ -174,3 +174,5 @@ And it's done. Clarifying the details:
 * The same rule of `KB.update` applies to `Mouse.update`.
 * We used `@img.width` and `@img.height` to place the image nicely centered on the point where the click happened.
 * Differently from the `KB` methods, the `Mouse` methods receive a neat symbol indicating which mouse button to check. The available values are `:left`, `:middle` and `:right`.
+
+Using the `Mouse.button_down?` and `Mouse.button_released?` methods, you can check the same kinds of events we already described for the keyboard. Moreover, the `Mouse` class provides a `double_click?` method, which allows you to check for a double click on any of the three mouse buttons! Finally, there's also an `over?` method, to which you pass parameters of a rectangular area (x coordinate, y coordinate, width and height), and it returns whether the mouse cursor is over - inside - the given area.
