@@ -143,3 +143,33 @@ end
 We added just seven lines and now the player freely controls the position of the image! Notice the following:
 * You must call `KB.update` to have the keyboard events refreshed in every frame.
 * The parameter for the `key_down?` method (and other methods of `KB` that we will see later) is a constant declared in the Gosu namespace. I didn't change that because there are lots of constants like that, and I felt it would be a waste of memory with little gain. You may include the Gosu namespace as well, to make it easier to type.
+
+Good, but not really impressive, as you could easily check if a key is down using Gosu's `Window#is_key_down?` method. However, the `KB` class becomes really handy when you have to check for other kinds of events on the keyboard: whether the key has been pressed in the current frame, whether it's been released in the current frame, whether it's been continuously held down in the last frames... The only method provided by Gosu is `is_key_down?`, whereas MiniGL provides, alongside `KB.key_down?`, these:
+* `KB.key_pressed?`: returns `true` if the key passed as argument has been pressed in the current frame, i.e., it is down now, but wasn't down in the previous frame.
+* `KB.key_released?`: the opposite of `key_pressed?`, returns `true` if the key was down in the previous frame and is not currently down.
+* `KB.key_held?`: returns `true` if the key has been held down for the last 5 frames. I soon will release a new version of MiniGL where this "5" will be configurable.
+
+Okay, now let's take a look in the `Mouse` class. Say you want to draw the image in the point where the user clicks. Well, that will be easy:
+
+```ruby
+class MyGame ...
+  ...
+  def needs_cursor?
+    true
+  end
+  
+  def update
+    ...
+    Mouse.update
+    if Mouse.button_pressed? :left
+    	@x = Mouse.x - @img.width / 2
+    	@y = Mouse.y - @img.height / 2
+    end
+  end
+end
+```
+
+And it's done. Clarifying the details:
+* The `needs_cursor?` method is also provided by Gosu, and simply defines whether the default system cursor will appear over the game window. In this case we had it enabled to allow the user to see where he is clicking.
+* We used `@img.width` and `@img.height` to place the image nicely centered on the point where the click happened.
+* Differently from the `KB` methods, the `Mouse` methods receive a neat symbol indicating which mouse button to check. The available values are `:left`, `:middle` and `:right`.
