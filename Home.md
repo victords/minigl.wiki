@@ -162,8 +162,8 @@ class MyGame ...
     ...
     Mouse.update
     if Mouse.button_pressed? :left
-    	@x = Mouse.x - @img.width / 2
-    	@y = Mouse.y - @img.height / 2
+      @x = Mouse.x - @img.width / 2
+      @y = Mouse.y - @img.height / 2
     end
   end
 end
@@ -171,5 +171,6 @@ end
 
 And it's done. Clarifying the details:
 * The `needs_cursor?` method is also provided by Gosu, and simply defines whether the default system cursor will appear over the game window. In this case we had it enabled to allow the user to see where he is clicking.
+* The same rule of `KB.update` applies to `Mouse.update`.
 * We used `@img.width` and `@img.height` to place the image nicely centered on the point where the click happened.
 * Differently from the `KB` methods, the `Mouse` methods receive a neat symbol indicating which mouse button to check. The available values are `:left`, `:middle` and `:right`.
