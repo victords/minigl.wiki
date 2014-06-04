@@ -18,6 +18,24 @@ WARNING: RubyGems has a dependency on the Gosu gem, which has its own dependenci
 gem install gosu -v 0.7
 ```
 
+## Testing
+
+To make sure that everything went smoothly in the installation, you should run some tests. In order to do that, you must first navigate to the gem's root directory. The path should be something like `<YOUR_RUBY_HOME>/gems/ruby-<VERSION>/gems/minigl-<VERSION>`.
+
+Once you get there, you may execute two different tests: the unit tests and the "game" test. To run unit tests, simply do:
+
+```
+rake test
+```
+
+The output must show 0 errors and 0 failures, of course. The "game" test is simply a very basic game provided along with the gem itself. Run it with:
+
+```
+ruby test/game.rb
+```
+
+If the window opens and shows some image and text, then it's all right. Let's get to the real work!
+
 ## A First Game
 
 To build a game with MiniGL, you must create a class which inherits from `Gosu::Window` and implement some methods like in the example below:
