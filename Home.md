@@ -69,7 +69,7 @@ By running the code above, you should see a 800 x 600 window completely filled w
 
 ### Drawing an Image
 
-OK, a black window isn't properly a game, so let's add something to it. Loading and drawing images with MiniGL is pretty easy, but it requires that your project follows a certain directory hierarchy. Basically, in the same directory as the executable ruby file, you should place a directory called "data". Inside of "data", you must create a directory for each type of resource, i.e., images, sounds, fonts, etc. For images, the directory must be named "img"; for sound effects, it must be "sound/se"; and for songs, it must be "sound/bgm". The example below illustrates a possible directory hierarchy for a MiniGL project:
+OK, a black window isn't properly a game, so let's add something to it. Loading and drawing images with MiniGL is pretty easy, but it requires that your project follows a certain directory hierarchy. Basically, in the same directory as the executable ruby file, you should place a directory called "data". Inside of "data", you must create a directory for each type of resource, i.e., images, sounds, fonts, etc. For images, the directory must be named "img"; for tilesets, it must be "tileset"; for sound effects, "sound"; for songs, "song"; and for fonts, "font". The example below illustrates a possible directory hierarchy for a MiniGL project:
 
 ```
 .
@@ -79,10 +79,9 @@ OK, a black window isn't properly a game, so let's add something to it. Loading 
       |- img1.png
       |- img2.png
    |- sound
-      |- se
-         |- se1.wav
-      |- bgm
-         |- bgm1.ogg
+      |- se1.wav
+   |- song
+      |- bgm1.ogg
 ```
 
 So, let's say we want to draw "img1.png" in the top left corner of the screen. We need to add the following code to the `MyGame` class:
