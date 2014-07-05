@@ -193,3 +193,37 @@ And it's done. Clarifying the details:
 * Differently from the `KB` methods, the `Mouse` methods receive a neat symbol indicating which mouse button to check. The available values are `:left`, `:middle` and `:right`.
 
 Using the `Mouse.button_down?` and `Mouse.button_released?` methods, you can check the same kinds of events we already described for the keyboard. Moreover, the `Mouse` class provides a `double_click?` method, which allows you to check for a double click on any of the three mouse buttons! Finally, there's also an `over?` method, to which you pass parameters of a rectangular area (x coordinate, y coordinate, width and height), and it returns whether the mouse cursor is over - inside - the given area.
+
+### User controls
+
+What if we wanted to provide the user with the possibility to return the sprite to its starting position? We could create something like a "Restart" button to achieve that. In fact, that's what we'll do, because it gets really simple to do that with MiniGL. Let's add some code to our game:
+
+```ruby
+...
+  def initialize
+    ...
+    @font = Res.font :font1, 20
+    @btn = Button.new(600, 550, @font, "Restart", :btn) {
+      @x = @y = 0
+    }
+  end
+  ...
+  def update
+    ...
+    @btn.update
+  end
+
+  def draw
+    @btn.draw
+  end
+...
+```
+
+And that's all for now! Notice we have introduced two features of MiniGL here: the fonts and the buttons. The `Res.font` method actually returns a `Gosu::Font` object, which offers some simple methods to draw texts. The first argument for `Res.font` is the name of the font file, which must be inside data/font, without extension, if it's a ttf file (for other types, there's an optional fourth argument to specify that). The second argument is the size to load the font, in pixels (this will correspond approximately to the height of the tallest characters drawn).
+
+And then, there's the `Button`. This class provides a really handy way to create functional buttons, whose actions are defined very easily via a block passed to the constructor. The other arguments are, in order:
+* The x-coordinate to draw the button at.
+* The y-coordinate to draw the button at.
+* The `Font` object that will be used to draw the button's text.
+* The text of the button.
+* The image of the button. This image must have a specific format: it will be loaded as three images placed vertically in a column. For example, if you want your button to appear as a 100 x 30 rectangle, you should draw three 100 x 30 rectangles vertically adjacent to each other, resulting in a 100 x 90 pixels image. But why draw it three times? Actually, each of the three images are used for a different state of the button. The first is the normal state, the second is the mouse-hover state and the third is the clicked state. Just draw three different colored rectangles for the image, test the game and see what happens!
