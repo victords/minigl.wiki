@@ -227,3 +227,29 @@ And then, there's the `Button`. This class provides a really handy way to create
 * The `Font` object that will be used to draw the button's text.
 * The text of the button.
 * The image of the button. This image must have a specific format: it will be loaded as three images placed vertically in a column. For example, if you want your button to appear as a 100 x 30 rectangle, you should draw three 100 x 30 rectangles vertically adjacent to each other, resulting in a 100 x 90 pixels image. But why draw it three times? Actually, each of the three images are used for a different state of the button. The first is the normal state, the second is the mouse-hover state and the third is the clicked state. Just draw three different colored rectangles for the image, test the game and see what happens!
+
+As we're talking about user controls, let me introduce one of the greatest features provided by MiniGL (in my humble opinion): the `TextField`. It is exactly what it sounds like: a text input where you freely type and the characters show up as you do it, and there's a blinking cursor indicating where the character will be inserted. With MiniGL, you can include such component in your game with a minimal effort:
+
+```ruby
+...
+  def initialize
+    ...
+    @txt = TextField.new 600, 10, @font, :textField, 
+  end
+  ...
+  def update
+    ...
+    @txt.update
+  end
+
+  def draw
+    @txt.draw
+  end
+...
+```
+
+It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... I intend to explain all the parameters when I build the RDoc for MiniGL). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
+
+**Important**: the text field is very nice and all, but for now it only responds fully to brazilian-portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to that so far. :(
+For basic input like letters and numbers, though, you should have no problem.
+
