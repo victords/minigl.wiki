@@ -234,7 +234,7 @@ As we're talking about user controls, let me introduce one of the greatest featu
 ...
   def initialize
     ...
-    @txt = TextField.new 600, 10, @font, :textField, 
+    @txt = TextField.new 600, 10, @font, :textField
   end
   ...
   def update
@@ -250,6 +250,6 @@ As we're talking about user controls, let me introduce one of the greatest featu
 
 It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... I intend to explain all the parameters when I build the RDoc for MiniGL). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
 
-**Important**: the text field is very nice and all, but for now it only responds fully to brazilian-portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to that so far. :(
+**Important**: the text field is very nice and all, but for now it only responds fully to brazilian-portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to that so far. :(  
 For basic input like letters and numbers, though, you should have no problem.
 
