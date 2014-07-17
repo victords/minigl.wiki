@@ -42,6 +42,8 @@ If the window opens and shows some image and text, then it's all right. Let's ge
 rake doc
 ```
 
+A "doc" folder will be created. Inside of it, open "index.html" for the documentation home page.
+
 ## A First Game
 
 To build a game with MiniGL, you must create a class which inherits from `Gosu::Window` and implement some methods like in the example below:
