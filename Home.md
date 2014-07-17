@@ -36,6 +36,12 @@ ruby test/game.rb
 
 If the window opens and shows some image and text, then it's all right. Let's get to the real work!
 
+**NOTICE**: you can generate HTML documentation for MiniGL by running, in the same directory above:
+
+```
+rake doc
+```
+
 ## A First Game
 
 To build a game with MiniGL, you must create a class which inherits from `Gosu::Window` and implement some methods like in the example below:
