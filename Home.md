@@ -12,7 +12,7 @@ MiniGL is available from RubyGems, so all you will need to do is:
 gem install minigl
 ```
 
-WARNING: RubyGems has a dependency on the Gosu gem, which has its own dependencies for building and installation (click [here](https://github.com/jlnr/gosu/wiki/Getting-Started-on-Linux) for details). If you have problems when building Gosu, you could try the following command before running `gem install minigl` again:
+**WARNING**: MiniGL has a dependency on the Gosu gem, which has its own dependencies for building and installation (click [here](https://github.com/jlnr/gosu/wiki/Getting-Started-on-Linux) for details). If you have problems when building Gosu, you could try the following command before running `gem install minigl` again:
 
 ```
 gem install gosu -v 0.7
