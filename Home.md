@@ -295,11 +295,45 @@ Finally, for `write_breaking`, the fourth parameter is the maximum width for the
 
 ### Using Game Objects
 
-Most games contain a set of objects with similar characteristics (regarding both appearance and behavior). In particular, most objects of a game are represented with images. Very commonly, they are animated, i.e., many images with subtle variations are used to represent the object's actions, to make it look more "alive". Furthermore, many game objects have well-defined bounds, i.e., their position and the space they occupy in the world. It is a extremely common need in games the checking of collision between objects.
+Most games contain a set of objects with similar characteristics (regarding both appearance and behavior). In particular, most objects of a game are represented with images. Very commonly, they are animated, i.e., many images with subtle variations are used to represent the object's actions, to make it look more "alive". Furthermore, many game objects have well-defined bounds, i.e., their position and the space they occupy in the world. It is an extremely common need in games the checking of collision between objects.
 
 So, taking all that in consideration, MiniGL provides classes and modules to grant you productivity when dealing with such common situations. Let's cover it in steps:
 
 #### Sprites
+
+The `Sprite` class models the simplest type of game object leveraged by MiniGL. A sprite consists of an image with defined position and support for animation - using a _sprite_sheet. Let's first look at the syntax for using a Sprite with no animation:
+
+```ruby
+require 'minigl'
+include AGL
+
+class MyGame < Game
+  def initialize
+    super 800, 600, false
+    Game.initialize self
+    @sprite = Sprite.new 100, 100, :sprite_1
+  end
+
+  def update
+    # nothing to do here, for now...
+  end
+
+  def draw
+    @sprite.draw
+  end
+end
+
+game = MyGame.new
+game.show
+```
+
+Well, it doesn't look very different from using an `Image` object, right? The main difference here is that a `Sprite` stores its position - which, by the way, you can change at any time via the `x` and `y` attributes -, so you can call `draw` just like that, no parameters needed.
+
+But the real deal about sprites is when you take advantage of its animation capabilities. In order to get there, you must first understand the concept of _spritesheet_. It is nothing but an image composed of various images. These various images must be positioned in a rectangular grid, with all cells of the same size (an integer number of pixels of width and height). Usually, these various images are slight variations of a main image representing an object. For instance, if your game has a main character which is controlled by the user, it is likely that this character can perform some actions, and each of these actions can be represented by an animation. Anyway... the best way to understand a spritesheet is to look at one:
+
+![Spritesheet](https://raw.githubusercontent.com/victords/aventura-do-saber/master/src/data/img/sprite/marcus.png)
+
+Each image of the character inside the image above is delimited by a rectangle of 60 x 120 pixels - therefore the overall image has 180 x 240 pixels. The image in the top left corner has index 0, the one to its right has index 1 and so on. In the second "row", the first image has index 3, the second has index 4 and so on. So when a spritesheet is loaded through MiniGL, it becomes an array of images.
 
 #### Effects
 
