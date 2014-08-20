@@ -360,8 +360,9 @@ Now it's up to you creating logic for the character to actually move, responding
 
 The effects are a particular kind of sprite. It is a sprite with a limited "lifetime", which means you will draw it in the screen, it will animate for a while and then disappear. It is ideal for visual effects like explosions and many other things... You could use it to show a little animation when the character gets an item, or unlocks an achievement, for instance. One advantage brought by the `Effect` class, besides the lifetime control, is that it assumes some defaults for the indices of the animation and the lifetime, based on the spritesheet size. So, for a very "default" effect, i.e., one that animates through each index exactly once, in sequence (0, 1, 2, ...), you may use a very short syntax. Let's have a look:
 
-(data/img/effect/1.png)
 ![Effect](https://raw.githubusercontent.com/victords/aventura-do-saber/master/src/data/img/fx/eff1.png)
+
+<em>(data/img/effect/1.png)</em>
 
 ```ruby
 ...
