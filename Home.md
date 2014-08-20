@@ -42,7 +42,7 @@ If the window opens and shows some image and text, then it's all right. Let's ge
 rake doc
 ```
 
-A "doc" folder will be created. Inside of it, open "index.html" for the documentation home page.
+A "doc" folder will be created. Inside of it, open "index.html" for the documentation home page. Or, you could just access [this page](http://rubydoc.info/gems/minigl/1.3.1/frames).
 
 ## A First Game
 
