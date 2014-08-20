@@ -388,6 +388,6 @@ So, this will show a very realistic (just kidding) explosion on the screen, just
 
 The constructor was very short (same as for a conventional `Sprite`) because here we assumed all the defaults. But you could change the indices, the interval and the lifetime of the animation. Hint: if you want an animation with intervals of `x` frames, and you want to show exactly `y` sprites (images of the spritesheet) before the effect "dies", you must specify a lifetime of `x * y` frames.
 
-#### GameObjects
+#### GameObject: adding Movement
 
-#### Movement
+Above all the objects listed before, there's the `GameObject`. As it inherits from `Sprite`, it offers all the functionality we explored before (not the `Effect` part, just the `Sprite`), and more!
