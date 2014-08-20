@@ -256,7 +256,7 @@ As we're talking about user controls, let me introduce one of the greatest featu
 ...
 ```
 
-It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... you can find information about all of them in the documentation of the gem). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
+It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... you can find information about all of them in the [documentation](http://rubydoc.info/gems/minigl/1.3.1/frames) of the gem). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
 
 **Important**: the text field is very nice and all, but for now it only responds fully to brazilian-portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to do that so far. :(  
 For basic input like letters and numbers, though, you should have no problem.
@@ -337,7 +337,55 @@ But the real deal about sprites is when you take advantage of its animation capa
 
 Each image of the character inside the image above is delimited by a rectangle of 60 x 120 pixels - therefore the overall image has 180 x 240 pixels. The image in the top left corner has index 0, the one to its right has index 1 and the indexing goes on, such that, in the second "row", the first image has index 3, the second has index 4 and so on. So when a spritesheet is loaded through MiniGL, it becomes an array of images.
 
+You may realize that, by alternating images of indices 0, 1 and, for example, we can make the character "walk" to the left. The same goes for indices 3, 4 and 5, causing it to "walk" to the right. That's one common use of spritesheets: animating specific actions of an object/character. Of course, you can use the images in the different indices however you want. But let's take a look on how we'd write code to make the "walking" animation happen:
+
+```ruby
+...
+  def initialize
+    ...
+    @sprite = Sprite.new 100, 100, :sprite_1, 3, 2
+  end
+
+  def update
+    @sprite.animate [0, 1, 0, 2], 8
+  end
+...
+```
+
+Notice that we are now providing two parameters to the `Sprite` constructor. Those are the numbers of "columns" and "rows", respectively, of the spritesheet. We are also supposing that "data/img/sprite/1.png" is now a spritesheet like the example. Moreover, we now call `animate` inside the `update` block of the game. This method receives a sequence of indices and an interval, which represents how long each image will last in the animation, in number of frames (or, more precisely, number of calls to `update`). The result of this will be a guy walking, while not going anywhere. =P
+
+Now it's up to you creating logic for the character to actually move, responding to user input, and animate it according to the direction the guy is facing. You can just combine some snippets of code we already showed here to achieve that, with minor adjustments...
+
 #### Effects
+
+The effects are a particular kind of sprite. It is a sprite with a limited "lifetime", which means you will draw it in the screen, it will animate for a while and then disappear. It is ideal for visual effects like explosions and many other things... You could use it to show a little animation when the character gets an item, or unlocks an achievement, for instance. One advantage brought by the `Effect` class, besides the lifetime control, is that it assumes some defaults for the indices of the animation and the lifetime, based on the spritesheet size. So, for a very "default" effect, i.e., one that animates through each index exactly once, in sequence (0, 1, 2, ...), you may use a very short syntax. Let's have a look:
+
+(data/img/effect/1.png)
+![Effect](https://raw.githubusercontent.com/victords/aventura-do-saber/master/src/data/img/fx/eff1.png)
+
+```ruby
+...
+  def initialize
+    ...
+    @eff = Effect.new 500, 100, :effect_1, 3, 2
+  end
+
+  def update
+    unless @eff.dead
+      @eff.update
+      puts "it's over" if @eff.dead
+    end
+  end
+
+  def draw
+    @eff.draw unless @eff.dead
+  end
+...
+```
+
+So, this will show a very realistic (just kidding) explosion on the screen, just once. Notice that the effect reports it's lifetime is over via the `dead` attribute. Normally, instead of testing this attribute to decide whether to update/draw the effect, you would discard it once it "dies". For instance, you could have a list of active effects, and once you find a certain effect is `dead`, you remove it from the list.
+
+The constructor was very short (same as for a conventional `Sprite`) because here we assumed all the defaults. But you could change the indices, the interval and the lifetime of the animation. Hint: if you want an animation with intervals of `x` frames, and you want to show exactly `y` sprites (images of the spritesheet) before the effect "dies", you must specify a lifetime of `x * y` frames.
 
 #### GameObjects
 
