@@ -390,4 +390,14 @@ The constructor was very short (same as for a conventional `Sprite`) because her
 
 #### GameObject: adding Movement
 
-Above all the objects listed before, there's the `GameObject`. As it inherits from `Sprite`, it offers all the functionality we explored before (not the `Effect` part, just the `Sprite`), and more!
+Above all the objects listed before, there's the `GameObject`. As it inherits from `Sprite`, it offers all the functionality we explored in the "Sprites" section, and more!
+
+The main difference is the physical aspects held by `GameObject`. Every instance has, besides `x` and `y`, attributes `w` and `h`, which indicate the physical width and height of the object. So, it is important to keep in mind: the physical bounds of a `GameObject` are always rectangular - in fact, you can obtain this as a `Rectangle` object via the `bounds` method.
+
+Thus, it becomes very easy to check if two objects are intersecting each other. If you're interested in objects `obj1` and `obj2`...
+
+```ruby
+obj1.bounds.intersects obj2.bounds
+```
+
+... the expression above will evaluate to `true` if the objects are intersecting, `false` otherwise.
