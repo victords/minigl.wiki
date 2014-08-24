@@ -401,3 +401,36 @@ obj1.bounds.intersects obj2.bounds
 ```
 
 ... the expression above will evaluate to `true` if the objects are intersecting, `false` otherwise.
+
+But it doesn't end there. Not even close, actually. The `Movement` module adds much more to the capabilities of a `GameObject`. Thanks to it you can make your objects move according to forces (yeah, the concept you learned in Physics classes), and automatically check for collision with other objects, avoiding intersection. That's ideal for creating platformer games, for example. Suppose you have a bunch of objects in an array, which will serve as obstacles, and one main object that will move through those obstacles. Just have a look:
+
+```ruby
+...
+  def initialize
+    ...
+    @obj = GameObject.new 0, 0, 50, 50, :obj1
+    @obstacles = [
+      Block.new(0, 50, 100, 1),
+      Block.new(100, 70, 100, 1),
+      Block.new(300, 70, 100, 1)
+    ]
+  end
+  
+  def update
+    forces = Vector.new 0, 0
+    
+    # "fill" the forces vector according to user input, something like:
+    # forces.x += 5 if KB.key_down? Gosu::KbRight
+    # ...
+    # -----------------------------------------------------------------
+    
+    @obj.move forces, @obstacles, nil
+  end
+...
+```
+
+With the amazingly short code above, you will create a moving object that moves smoothly, affected by the force of gravity, and does not pass through any of the specified obstacles. Some things to point out in the snippet:
+
+* The constructor for `GameObject` will accept some additional parameters, the first of them being `img_gap`, which must be a `Vector` indicating the x and y offsets between the physical object and the position where its image should be drawn. This becomes useful when the object has a sophisticated image, which can't be well approximated by a rectangle.
+
+![Image gap](https://www.dropbox.com/s/70g49l230ygvf0t/drawing.png?dl=0)
