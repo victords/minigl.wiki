@@ -433,4 +433,4 @@ With the amazingly short code above, you will create a moving object that moves 
 
 * The constructor for `GameObject` will accept some additional parameters, the first of them being `img_gap`, which must be a `Vector` indicating the x and y offsets between the physical object and the position where its image should be drawn. This becomes useful when the object has a sophisticated image, which can't be well approximated by a rectangle.
 
-![Image gap](https://www.dropbox.com/s/70g49l230ygvf0t/drawing.png?dl=0)
+![Image gap](https://dl-web.dropbox.com/get/TCC/drawing.png?_subject_uid=67974905&w=AABAp7DkR1Z7KFs2ij7AjIkBMZrLhaOKJacAyerWLzTYYQ)
