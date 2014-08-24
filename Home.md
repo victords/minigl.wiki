@@ -410,9 +410,9 @@ But it doesn't end there. Not even close, actually. The `Movement` module adds m
     ...
     @obj = GameObject.new 0, 0, 50, 50, :obj1
     @obstacles = [
-      Block.new(0, 50, 100, 1),
-      Block.new(100, 70, 100, 1),
-      Block.new(300, 70, 100, 1)
+      Block.new(0, 50, 100, 1, false),
+      Block.new(100, 70, 100, 1, false),
+      Block.new(300, 70, 100, 1, false)
     ]
   end
   
