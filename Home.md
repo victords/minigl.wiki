@@ -337,7 +337,7 @@ But the real deal about sprites is when you take advantage of its animation capa
 
 Each image of the character inside the image above is delimited by a rectangle of 60 x 120 pixels - therefore the overall image has 180 x 240 pixels. The image in the top left corner has index 0, the one to its right has index 1 and the indexing goes on, such that, in the second "row", the first image has index 3, the second has index 4 and so on. So when a spritesheet is loaded through MiniGL, it becomes an array of images.
 
-You may realize that, by alternating images of indices 0, 1 and, for example, we can make the character "walk" to the left. The same goes for indices 3, 4 and 5, causing it to "walk" to the right. That's one common use of spritesheets: animating specific actions of an object/character. Of course, you can use the images in the different indices however you want. But let's take a look on how we'd write code to make the "walking" animation happen:
+You may realize that, by alternating images of indices 0, 1 and 2, for example, we can make the character "walk" to the left. The same goes for indices 3, 4 and 5, causing it to "walk" to the right. That's one common use of spritesheets: animating specific actions of an object/character. Of course, you can use the images in the different indices however you want. But let's take a look on how we'd write code to make the "walking" animation happen:
 
 ```ruby
 ...
