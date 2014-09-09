@@ -352,7 +352,7 @@ You may realize that, by alternating images of indices 0, 1 and 2, for example, 
 ...
 ```
 
-Notice that we are now providing two parameters to the `Sprite` constructor. Those are the numbers of "columns" and "rows", respectively, of the spritesheet. We are also supposing that "data/img/sprite/1.png" is now a spritesheet like the example. Moreover, we now call `animate` inside the `update` block of the game. This method receives a sequence of indices and an interval, which represents how long each image will last in the animation, in number of frames (or, more precisely, number of calls to `update`). The result of this will be a guy walking, while not going anywhere. =P
+Notice that we are now providing two additional parameters to the `Sprite` constructor. Those are the numbers of "columns" and "rows", respectively, of the spritesheet. We are also supposing that "data/img/sprite/1.png" is now a spritesheet like the example. Moreover, we now call `animate` inside the `update` block of the game. This method receives a sequence of indices and an interval, which represents how long each image will last in the animation, in number of frames (or, more precisely, number of calls to `update`). The result of this will be a guy walking, while not going anywhere. =P
 
 Now it's up to you creating logic for the character to actually move, responding to user input, and animate it according to the direction the guy is facing. You can just combine some snippets of code we already showed here to achieve that, with minor adjustments...
 
