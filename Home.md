@@ -379,12 +379,12 @@ The effects are a particular kind of sprite. It is a sprite with a limited "life
   end
 
   def draw
-    @eff.draw unless @eff.dead
+    @eff.draw
   end
 ...
 ```
 
-So, this will show a very realistic (just kidding) explosion on the screen, just once. Notice that the effect reports it's lifetime is over via the `dead` attribute. Normally, instead of testing this attribute to decide whether to update/draw the effect, you would discard it once it "dies". For instance, you could have a list of active effects, and once you find a certain effect is `dead`, you remove it from the list.
+So, this will show a very realistic (just kidding) explosion on the screen, just once. Notice that the effect reports it's lifetime is over via the `dead` attribute. Normally, instead of testing this attribute to decide whether to update the effect, you would discard it once it "dies". For instance, you could have a list of active effects, and once you find a certain effect is `dead`, you remove it from the list. However, if you call `update` or `draw` for a dead effect, nothing will happen.
 
 The constructor was very short (same as for a conventional `Sprite`) because here we assumed all the defaults. But you could change the indices, the interval and the lifetime of the animation. Hint: if you want an animation with intervals of `x` frames, and you want to show exactly `y` sprites (images of the spritesheet) before the effect "dies", you must specify a lifetime of `x * y` frames.
 
