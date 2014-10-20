@@ -44,7 +44,7 @@ If the window opens and shows some image and text, in the first case, and a gree
 rake doc
 ```
 
-A "doc" folder will be created. Inside of it, open "index.html" for the documentation home page. Or, you could just access [this page](http://rubydoc.info/gems/minigl/1.3.1/frames).
+A "doc" folder will be created. Inside of it, open "index.html" for the documentation home page. Or, you could just access [this page](http://www.rubydoc.info/gems/minigl).
 
 ## A First Game
 
