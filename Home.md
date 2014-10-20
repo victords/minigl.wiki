@@ -12,29 +12,31 @@ MiniGL is available from RubyGems, so all you will need to do is:
 gem install minigl
 ```
 
-**WARNING**: MiniGL has a dependency on the Gosu gem, which has its own dependencies for building and installation (click [here](https://github.com/jlnr/gosu/wiki/Getting-Started-on-Linux) for details). If you have problems when building Gosu, you could try the following command before running `gem install minigl` again:
-
-```
-gem install gosu -v 0.7
-```
+**WARNING**: MiniGL has a dependency on the Gosu gem, which has its own dependencies for building and installation (click [here](https://github.com/jlnr/gosu/wiki/Getting-Started-on-Linux) for details). After you install these dependencies, try running `gem install minigl` again.
 
 ## Testing
 
 To make sure that everything went smoothly in the installation, you should run some tests. In order to do that, you must first navigate to the gem's root directory. The path should be something like `<YOUR_RUBY_HOME>/gems/ruby-<VERSION>/gems/minigl-<VERSION>`.
 
-Once you get there, you may execute two different tests: the unit tests and the "game" test. To run unit tests, simply do:
+Once you get there, you may execute two different tests: the unit tests and the "game" tests. To run unit tests, simply do:
 
 ```
 rake test
 ```
 
-The output must show 0 errors and 0 failures, of course. The "game" test is simply a very basic game provided along with the gem itself. Run it with:
+The output must show 0 errors and 0 failures, of course. The "game" tests are simply two very basic "games" provided along with the gem itself. Run them with:
 
 ```
 ruby test/game.rb
 ```
 
-If the window opens and shows some image and text, then it's all right. Let's get to the real work!
+and
+
+```
+ruby test/iso_game.rb
+```
+
+If the window opens and shows some image and text, in the first case, and a green isometric map in the second, then it's all right. Let's get to the real work!
 
 **NOTICE**: you can generate HTML documentation for MiniGL by running, in the same directory above:
 
