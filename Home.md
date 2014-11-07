@@ -258,7 +258,7 @@ As we're talking about user controls, let me introduce one of the greatest featu
 ...
 ```
 
-It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... you can find information about all of them in the [documentation](http://rubydoc.info/gems/minigl/1.3.1/frames) of the gem). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
+It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... you can find information about all of them in the [documentation](http://www.rubydoc.info/gems/minigl) of the gem). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
 
 **Important**: the text field is very nice and all, but for now it only responds fully to brazilian-portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to do that so far. :(  
 For basic input like letters and numbers, though, you should have no problem.
@@ -441,4 +441,4 @@ With the amazingly short code above, you will create a moving object that moves 
 * The obstacles in the example are using the `Block` class. It is another class that supports movement, but has a way simpler structure, because it is intended to be just a block, not an animated object. It doesn't even have an image associated to it (although I've been thinking of adding image support to it as well).
 * The forces must be specified in terms of horizontal and vertical components. When initializing a `Game`, you can specify the force of gravity, which has a default value of `Vector.new(0, 1)`, i.e., a unitary acceleration in the vertical direction, headed from top to bottom (positive). If you want a uniform movement in every direction, for example, you should use `Vector.new(0, 0)` for the gravity.
 
-The `Movement` module still adds to `GameObject` some other types of movement methods, but it would take really long to explore all of them here, so I encourage you to have a look at the documentation.
+The `Movement` module still adds to `GameObject` some other types of movement methods, but it would take really long to explore all of them here, so I encourage you to have a look at the [documentation](http://www.rubydoc.info/gems/minigl).
