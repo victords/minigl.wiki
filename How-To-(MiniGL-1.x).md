@@ -1,5 +1,3 @@
-# Getting started with MiniGL (1.x)
-
 MiniGL aims for a fast **2D game** development with Ruby. So let's go through a fast tutorial on how to get a game running with MiniGL.
 
 ## Installation
