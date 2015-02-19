@@ -1,5 +1,6 @@
 Here is a detailed list of what has changed from MiniGL version 1.3.10 to version 2.0.0:
 
+* The namespace containing all classes and modules is now called `MiniGL`.
 * The main class for the game now must inherit `MiniGL::GameWindow` instead of `Gosu::Window`.
 * A new class, `G`, keeps references to important objects and constants, such as the game window itself.
 * The `Res` class now offers much more control over the default paths for resources.
