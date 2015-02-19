@@ -120,12 +120,12 @@ You might be wondering what is that `Res` thing that we use for loading images. 
 
 ```ruby
 # Inside of the Res class...
-def self.img id, global = false, tileable = false, ext = ".png"
+def img id, global = false, tileable = false, ext = '.png'
   ...
 end
 ```
 
-The first parameter, `id`, is a symbol representing the path to the image, relative to a predefined directory. In the example of the previous section, we specified the file "data/img/img1.png" by simply providing :img1. That's because the default directory in which `Res` will look for images is "data/img". Furthermore, the default extension for images, as seen above, is ".png". The default directory can be changed via the `Res.prefix=` and `Res.img_dir=` methods.
+The first parameter, `id`, is a symbol representing the path to the image, relative to a predefined directory. In the example of the previous section, we specified the file "data/img/img1.png" by simply providing `:img1`. That's because the default directory in which `Res` will look for images is "data/img". Furthermore, the default extension for images, as seen above, is ".png". The default directory can be changed via the `Res.prefix=` and `Res.img_dir=` methods.
 
 `global` is more related to the resource management purposes: one of the advantages of using `Res` rather than loading images in the "gosu" way, is that when you ask to load an image that has already been loaded, it doesn't do all the processing again, it just returns a reference to the previously loaded image. But suppose you have a game with various stages, each stage with a different scenario and different creatures. You might not want the sprites for those "specific" creatures to be in memory during the whole execution time of the game. So, when the player leaves the stage, you call `Res.clear` and all non-global images will be released. Images loaded with `global` set to `true` - a good example for that are elements of the game interface, like buttons or cursors -, though, will remain in memory.
 
