@@ -1,0 +1,3 @@
+Here is a detailed list of what has changed from MiniGL version 1.3.10 to version 2.0.0:
+
+...
