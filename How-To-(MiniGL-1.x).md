@@ -172,7 +172,7 @@ We added just seven lines and now the player freely controls the position of the
 Good, but not really impressive, as you could easily check if a key is down using Gosu's `Window#is_key_down?` method. However, the `KB` class becomes really handy when you have to check for other kinds of events on the keyboard: whether the key has been pressed in the current frame, whether it's been released in the current frame, whether it's been continuously held down in the last frames... The only method provided by Gosu is `is_key_down?`, whereas MiniGL provides, alongside `KB.key_down?`, these:
 * `KB.key_pressed?`: returns `true` if the key passed as argument has been pressed in the current frame, i.e., it is down now, but wasn't down in the previous frame.
 * `KB.key_released?`: the opposite of `key_pressed?`, returns `true` if the key was down in the previous frame and is not currently down.
-* `KB.key_held?`: returns `true` if the key has been held down for the last 40 frames, and respects an interval of 5 frames after that. Actually, these values (40 and 5) are the default values, but they can be changed in the `Game.initialize` call, as the fourth and fifth parameters, respectively.
+* `KB.key_held?`: returns `true` if the key has been held down for the last 40 frames, and respects an interval of 5 frames after that. Actually, these values (40 and 5) are the default values, but they can be changed in the `Game.initialize` call, as the third and fourth parameters, respectively.
 
 Okay, now let's take a look in the `Mouse` class. Say you want to draw the image in the point where the user clicks. Well, that will be easy:
 
