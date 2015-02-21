@@ -261,7 +261,7 @@ The default layout assumed is 'en-us', but you can change it to 'pt-br' via the 
 
 Another common element in a game screen is text. I have showed you components which have text associated with them, but haven't showed how to draw simple, static text into the screen. So, let's get to it: the `TextHelper` class will help us. With `TextHelper`, you can easily draw a line of text, one or more paragraphs, align text to the left, center or right, and even draw justified text! Check this out:
 
-```
+```ruby
 ...
   def initialize
     ...
@@ -282,9 +282,9 @@ Test the game and you will be amazed by how the text distributes on the screen! 
 
 For `write_line`, you can specify the color and alpha of the text, as well as two possible effects: shadow and border. The following two lines will draw a white text with a red border and a blue text with a partially transparent black shadow:
 
-```
-@th.write_line 'Bordered text', 0, 0, :left, 0xffffff, :border, 0xff0000, 2
-@th.write_line 'Shadowed text', 0, 50, :left, 0x0000ff, :shadow, 0, 3, 0x80
+```ruby
+@th.write_line 'Border', 0, 0, :left, 0xffffff, :border, 0xff0000, 2
+@th.write_line 'Shadow', 0, 50, :left, 0x0000ff, :shadow, 0, 3, 0x80
 ```
 
 The sixth argument is the effect type; the seventh is the effect color; the eighth is the effect size (i.e., the thickness of the border or the distance between the text and the shadow); finally, the ninth is the opacity of the border or shadow. The tenth argument will be the text opacity.
