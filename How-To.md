@@ -256,3 +256,45 @@ It looks a lot like the way you use a Button. However, there's a lot of addition
 
 **Important**: the text field is very nice and all, but for now it will work more nicely with english or brazilian portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to do that so far.&nbsp;&nbsp;:(  
 The default layout assumed is 'en-us', but you can change it to 'pt-br' via the constructor or the `locale` attribute. For basic input like letters and numbers, though, you should have no problem.
+
+### Writing Text
+
+Another common element in a game screen is text. I have showed you components which have text associated with them, but haven't showed how to draw simple, static text into the screen. So, let's get to it: the `TextHelper` class will help us. With `TextHelper`, you can easily draw a line of text, one or more paragraphs, align text to the left, center or right, and even draw justified text! Check this out:
+
+```
+...
+  def initialize
+    ...
+    @th = TextHelper.new @font
+  end
+  ...
+  def draw
+    ...
+    @th.write_line "Here's some left-aligned text...", 10, 200, :left, 0xffffff
+    @th.write_line "...and some centered text...", 400, 240, :center, 0xffffff
+    @th.write_line "...and some right-aligned text too!", 790, 280, :right, 0xffffff
+    @th.write_breaking "This is a justified paragraph. Yeah, that's right, you define a width and all lines will have that same width.\nWell, except for the last line in each paragraph...", 10, 320, 300, :justified, 0xffffff
+  end
+...
+```
+
+Test the game and you will be amazed by how the text distributes on the screen! And it is just that easy. As you may have noticed, you may include line breaks in the text passed to `write_breaking`, but don't do that for `write_line` (an error will be thrown).
+
+For `write_line`, you can specify the color and alpha of the text, as well as two possible effects: shadow and border. The following two lines will draw a white text with a red border and a blue text with a partially transparent black shadow:
+
+```
+@th.write_line 'Bordered text', 0, 0, :left, 0xffffff, :border, 0xff0000, 2
+@th.write_line 'Shadowed text', 0, 50, :left, 0x0000ff, :shadow, 0, 3, 0x80
+```
+
+The sixth argument is the effect type; the seventh is the effect color; the eighth is the effect size (i.e., the thickness of the border or the distance between the text and the shadow); finally, the ninth is the opacity of the border or shadow. The tenth argument will be the text opacity.
+
+For `write_breaking`, for now, you can't specify effects, but you can specify the color and opacity of the text, via the sixth and seventh arguments. The fourth parameter of this method is the maximum width for the lines.
+
+The coordinates for drawing the text (second and third parameters of both methods) work as follows:
+
+* If the mode is :left, the first coordinate will be the left limit for the text (all the text will be drawn from this point to the right).
+* If the mode is :center, the first coordinate will be the center of the text (it will be equally distributed to the left and to the right of this point).
+* If the mode is :right, the first coordinate will be the right limit for the text (all the text will be drawn from this point to the left).
+* If the mode is :justified, the first coordinate works the same as for :left.
+The second coordinate is, for all modes, the upper limit of the text (all text will be drawn from this point down).
