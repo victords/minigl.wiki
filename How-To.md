@@ -163,12 +163,12 @@ end
 
 We added just seven lines and now the player freely controls the position of the image! Notice the following:
 * You must call `KB.update` to have the keyboard events refreshed in every frame.
-* The parameter for the `key_down?` method (and other methods of `KB` that we will see later) is a constant declared in the Gosu namespace. I didn't change that because there are lots of constants like that, and I felt it would be a waste of memory with little gain. You may include the Gosu namespace as well, to make it easier to type.
+* The parameter for the `key_down?` method (and other methods of `KB` that we will see later) is a constant declared in the Gosu namespace. I didn't change that because there are lots of constants like that, and I felt it would be a waste of memory with little gain. You may include the `Gosu` namespace as well, to make it easier to type.
 
 Good, but not really impressive, as you could easily check if a key is down using Gosu's `Window#is_key_down?` method. However, the `KB` class becomes really handy when you have to check for other kinds of events on the keyboard: whether the key has been pressed in the current frame, whether it's been released in the current frame, whether it's been continuously held down in the last frames... The only method provided by Gosu is `is_key_down?`, whereas MiniGL provides, alongside `KB.key_down?`, these:
 * `KB.key_pressed?`: returns `true` if the key passed as argument has been pressed in the current frame, i.e., it is down now, but wasn't down in the previous frame.
 * `KB.key_released?`: the opposite of `key_pressed?`, returns `true` if the key was down in the previous frame and is not currently down.
-* `KB.key_held?`: returns `true` if the key has been held down for an initial delay, and respects a given interval in frames. The initial delay is defined by G.kb_held_delay and the interval is G.kb_held_interval.
+* `KB.key_held?`: returns `true` if the key has been held down for an initial delay, and respects a given interval in frames. The initial delay is defined by `G.kb_held_delay` and the interval is `G.kb_held_interval`.
 
 Okay, now let's take a look in the `Mouse` class. Say you want to draw the image in the point where the user clicks. Well, that will be easy:
 
@@ -197,3 +197,62 @@ And it's done. Clarifying the details:
 * Differently from the `KB` methods, the `Mouse` methods receive a neat symbol indicating which mouse button to check. The available values are `:left`, `:middle` and `:right`.
 
 Using the `Mouse.button_down?` and `Mouse.button_released?` methods, you can check the same kinds of events we already described for the keyboard. Moreover, the `Mouse` class provides a `double_click?` method, which allows you to check for a double click on any of the three mouse buttons! Finally, there's also an `over?` method, to which you pass parameters of a rectangular area (x coordinate, y coordinate, width and height), and it returns whether the mouse cursor is over - inside - the given area.
+
+### User controls
+
+What if we wanted to provide the user with the possibility to return the sprite to its starting position? We could create something like a "Restart" button to achieve that. In fact, that's what we'll do, because it gets really simple to do that with MiniGL. Let's add some code to our game:
+
+```ruby
+...
+  def initialize
+    ...
+    @font = Res.font :font1, 20
+    @btn = Button.new(600, 550, @font, "Restart", :btn) {
+      @x = @y = 0
+    }
+  end
+  ...
+  def update
+    ...
+    @btn.update
+  end
+
+  def draw
+    @btn.draw
+  end
+...
+```
+
+And that's all for now! Notice we have introduced two features of MiniGL here: the fonts and the buttons. The `Res.font` method actually returns a `Gosu::Font` object, which offers some simple methods to draw texts. The first argument for `Res.font` is the name of the font file, using the same pattern as in `Res.img` (but the default directory now is 'data/font', which can be changed by the `Res.prefix` and `Res.font_dir` attributes). The default extension is '.ttf', so it wasn't provided in this case (if your font file is not a TTF file, use the fourth parameter to specify the extension). The second argument is the size to load the font, in pixels (this will correspond approximately to the height of the tallest characters drawn).
+
+And then, there's the `Button`. This class provides a really handy way to create functional buttons, whose actions are defined very easily via a block passed to the constructor. The other arguments are, in order:
+* The x-coordinate to draw the button at.
+* The y-coordinate to draw the button at.
+* The `Font` object that will be used to draw the button's text.
+* The text of the button.
+* The image of the button. This image must have a specific format: it will be loaded as four images placed vertically in a column. For example, if you want your button to appear as a 100 x 30 rectangle, you should draw four 100 x 30 rectangles vertically adjacent to each other, resulting in a 100 x 120 pixels image. But why draw it four times? Actually, each of the four images is used for a different state of the button. The first is the normal state, the second is the mouse-hover state, the third is the clicked state and the last is the disabled state. Just draw four different colored rectangles for the image, test the game and see what happens (to test the disabled image, you will need to set the button's `enabled` attribute to `false`)!
+
+As we're talking about user controls, let me introduce one of the greatest features provided by MiniGL (in my humble opinion): the `TextField`. It is exactly what it sounds like: a text input where you freely type and the characters show up as you do it, and there's a blinking cursor indicating where the character will be inserted. With MiniGL, you can include such component in your game with a minimal effort:
+
+```ruby
+...
+  def initialize
+    ...
+    @txt = TextField.new 600, 10, @font, :textField
+  end
+  ...
+  def update
+    ...
+    @txt.update
+  end
+
+  def draw
+    @txt.draw
+  end
+...
+```
+
+It looks a lot like the way you use a Button. However, there's a lot of additional optional parameters, both for buttons and text fields, which you can provide to the constructor to get a more customized experience (things like the color of the text, an image for the cursor, character limit... you can find information about all of them in the [documentation](http://www.rubydoc.info/gems/minigl) of the gem). The image for the TextField is mandatory, but, for testing, a simple white rectangle will do.
+
+**Important**: the text field is very nice and all, but for now it will work more nicely with english or brazilian portuguese keyboards, because detecting keyboard layouts and adapting the set of Gosu key codes to these layouts is quite hard, and I haven't found a good way to do that so far.&nbsp;&nbsp;:(  
+The default layout assumed is 'en-us', but you can change it to 'pt-br' via the constructor or the `locale` attribute. For basic input like letters and numbers, though, you should have no problem.
