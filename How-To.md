@@ -298,3 +298,159 @@ The coordinates for drawing the text (second and third parameters of both method
 * If the mode is :right, the first coordinate will be the right limit for the text (all the text will be drawn from this point to the left).
 * If the mode is :justified, the first coordinate works the same as for :left.
 The second coordinate is, for all modes, the upper limit of the text (all text will be drawn from this point down).
+
+### Using Game Objects
+
+Most games contain a set of objects with similar characteristics (regarding both appearance and behavior). In particular, most objects of a game are represented with images. Very commonly, they are animated, i.e., many images with subtle variations are used to represent the object's actions, to make it look more "alive". Furthermore, many game objects have well-defined bounds, i.e., their position and the space they occupy in the world. It is an extremely common need in games the checking of collision between objects.
+
+So, taking all that in consideration, MiniGL provides classes and modules to grant you productivity when dealing with such common situations. Let's cover it in steps:
+
+#### Sprites
+
+The `Sprite` class models the simplest type of game object leveraged by MiniGL. A sprite consists of an image with defined position and support for animation - using a <em>sprite</em>sheet. Let's first look at the syntax for using a Sprite with no animation:
+
+```ruby
+require 'minigl'
+include MiniGL
+
+class MyGame < GameWindow
+  def initialize
+    super 800, 600, false
+    @sprite = Sprite.new 100, 100, :sprite_1
+  end
+
+  def update
+    # nothing to do here, for now...
+  end
+
+  def draw
+    @sprite.draw
+  end
+end
+
+game = MyGame.new
+game.show
+```
+
+Here, we suppose there's an image named "1.png" in folder "data/img/sprite" (the convention is the same described for the `Res` class) or in a folder named "sprite" inside of whatever folder you have specified with `Res.prefix` and `Res.img_folder`.
+
+Well, it doesn't look very different from using an `Image` object, right? The main difference here is that a `Sprite` stores its position - which, by the way, you can change at any time via the `x` and `y` attributes -, so you can call `draw` just like that, no parameters needed.
+
+But the real deal about sprites is when you take advantage of its animation capabilities. In order to get there, you must first understand the concept of _spritesheet_. It is nothing but an image composed of various images. These various images must be positioned in a rectangular grid, with all cells of the same size (an integer number of pixels of width and height). Usually, these various images are slight variations of a main image representing an object. For instance, if your game has a main character which is controlled by the user, it is likely that this character can perform some actions, and each of these actions can be represented by an animation. Anyway... the best way to understand a spritesheet is to look at one:
+
+![Spritesheet](https://raw.githubusercontent.com/victords/aventura-do-saber/master/src/data/img/sprite/marcus.png)
+
+Each image of the character inside the image above is delimited by a rectangle of 60 x 120 pixels - therefore the overall image has 360 x 240 pixels. The image in the top left corner has index 0, the one to its right has index 1 and the indexing goes on, such that, in the second "row", the first image has index 6, the second has index 7 and so on. So when a spritesheet is loaded through MiniGL, it becomes an array of images.
+
+You may realize that, by alternating images of indices 0, 1 and 2, for example, we can make the character "walk" to the left. The same goes for indices 6, 7 and 8, causing it to "walk" to the right. That's one common use of spritesheets: animating specific actions of an object/character. Of course, you can use the images in the different indices however you want. But let's take a look on how we'd write code to make the "walking" animation happen:
+
+```ruby
+...
+  def initialize
+    ...
+    @sprite = Sprite.new 100, 100, :sprite_1, 6, 2
+  end
+
+  def update
+    @sprite.animate [0, 1, 0, 2], 8
+  end
+...
+```
+
+Notice that we are now providing two additional parameters to the `Sprite` constructor. Those are the numbers of "columns" and "rows", respectively, of the spritesheet. We are also supposing that "data/img/sprite/1.png" is now a spritesheet like the example. Moreover, we now call `animate` inside the `update` block of the game. This method receives a sequence of indices and an interval, which represents how long each image will last in the animation, in number of frames (or, more precisely, number of calls to `update`). The result of this will be a guy walking, while not going anywhere. =P
+
+Now it's up to you creating logic for the character to actually move, responding to user input, and animate it according to the direction the guy is facing. You can just combine some snippets of code we already showed here to achieve that, with minor adjustments...
+
+#### Effects
+
+The effects are a particular kind of sprite. It is a sprite with a limited "lifetime", which means you will draw it in the screen, it will animate for a while and then disappear. It is ideal for visual effects like explosions and many other things... You could use it to show a little animation when the character gets an item, or unlocks an achievement, for instance. One advantage brought by the `Effect` class, besides the lifetime control, is that it assumes some defaults for the indices of the animation and the lifetime, based on the spritesheet size. So, for a very "default" effect, i.e., one that animates through each index exactly once, in sequence (0, 1, 2, ...), you may use a very short syntax. Let's have a look:
+
+![Effect](https://raw.githubusercontent.com/victords/aventura-do-saber/master/src/data/img/fx/0.png)
+
+<em>(data/img/effect/1.png)</em>
+
+```ruby
+...
+  def initialize
+    ...
+    @eff = Effect.new 500, 100, :effect_1, 3, 2
+  end
+
+  def update
+    unless @eff.dead
+      @eff.update
+      puts "it's over" if @eff.dead
+    end
+  end
+
+  def draw
+    @eff.draw
+  end
+...
+```
+
+So, this will show a very realistic (just kidding) explosion on the screen, just once. Notice that the effect reports its lifetime is over via the `dead` attribute. Normally, instead of testing this attribute to decide whether to update the effect, you would discard it once it "dies". For instance, you could have a list of active effects, and once you find a certain effect is `dead`, you remove it from the list. However, if you call `update` or `draw` for a dead effect, nothing will happen.
+
+The constructor was very short (same as for a conventional `Sprite`) because here we assumed all the defaults. But you could change the indices, the interval and the lifetime of the animation. Hint: if you want an animation with intervals of `x` frames, and you want to show exactly `y` sprites (images of the spritesheet) before the effect "dies", you must specify a lifetime of `x * y` frames.
+
+Additionally, the `Effect` class now accepts the id of a sound (in the format used for `Res.sound`) as a parameter of the constructor, which will be a sound played when the effect is created (a very common characteristic of effects in games).
+
+#### GameObject: adding Movement
+
+Above all the objects listed before, there's the `GameObject`. As it inherits from `Sprite`, it offers all the functionality we explored in the "Sprites" section, and more!
+
+The main difference is the physical aspects held by `GameObject`. Every instance has, besides `x` and `y`, attributes `w` and `h`, which indicate the physical width and height of the object. So, it is important to keep in mind: the physical bounds of a `GameObject` are always rectangular - in fact, you can obtain this as a `Rectangle` object via the `bounds` method.
+
+Thus, it becomes very easy to check if two objects are intersecting each other. If you're interested in objects `obj1` and `obj2`...
+
+```ruby
+obj1.bounds.intersect? obj2.bounds
+```
+
+... the expression above will evaluate to `true` if the objects are intersecting, `false` otherwise.
+
+But it doesn't end there. Not even close, actually. The `Movement` module adds much more to the capabilities of a `GameObject`. Thanks to it you can make your objects move according to forces (yeah, the concept you learned in Physics classes), and automatically check for collision with other objects, avoiding intersection. That's ideal for creating platformer games, for example. Suppose you have a bunch of objects in an array, which will serve as obstacles, and one main object that will move through those obstacles. Just have a look:
+
+```ruby
+...
+  def initialize
+    ...
+    @obj = GameObject.new 0, 0, 50, 50, :obj1
+    @obstacles = [
+      Block.new(0, 50, 100, 1, false),
+      Block.new(100, 70, 100, 1, false),
+      Block.new(300, 70, 100, 1, false)
+    ]
+  end
+  
+  def update
+    forces = Vector.new 0, 0
+    
+    # "fill" the forces vector according to user input, something like:
+    # forces.x += 5 if KB.key_down? Gosu::KbRight
+    # ...
+    # -----------------------------------------------------------------
+    
+    @obj.move forces, @obstacles, nil
+  end
+...
+```
+
+With the amazingly short code above, you will create a moving object that moves smoothly, affected by the force of gravity, and does not pass through any of the specified obstacles. Some things to point out in the snippet:
+
+* The constructor for `GameObject` will accept some additional parameters, the first of them being `img_gap`, which must be a `Vector` indicating the x and y offsets between the physical object and the position where its image should be drawn. This becomes useful when the object has a sophisticated image, which can't be well approximated by a rectangle. This is also more well explained visually:
+
+![Image gap](https://dl.dropboxusercontent.com/u/67974905/drawing.png)
+
+* The next additional parameters are `sprite_cols` and `sprite_rows`, which work the same as in `Sprite`.
+* The obstacles in the example are using the `Block` class. It is another class that supports movement, but has a way simpler structure, because it is intended to be just a block, not an animated object. It doesn't even have an image associated to it (although I've been thinking of adding image support to it as well).
+* The forces must be specified in terms of horizontal and vertical components. When initializing a `GameWindow`, you can specify the force of gravity, which has a default value of `Vector.new(0, 1)`, i.e., a unitary acceleration in the vertical direction, headed from top to bottom (positive). If you want a uniform movement in every direction, for example, you should use `Vector.new(0, 0)` for the gravity.
+* The third parameter for `move` would be a list of ramps. MiniGL provides, in addition to the `Block` class, the `Ramp` class. This class abstracts the behavior of a ramp, i.e., an object whose bounds are not a rectangle, but a triangle, where two of the sides are parallel to the axes of the screen. This kind of object is quite useful for platform games, and by providing a list of ramps to `move`, you will make the calling object to interact smoothly with the ramps. The best way to figure out what all this means is to look at the "mov_game.rb" example, provided with the gem (hint: use the arrow keys and spacebar).
+
+The `Movement` module still adds to `GameObject` some other types of movement methods, but it would take really long to explore all of them here, so I encourage you to have a look at the [documentation](http://www.rubydoc.info/gems/minigl/1.3.10).
+
+### ...And a lot more!
+
+Well... That got kinda longer than I expected in the beginning. Nevertheless, we didn't cover all of MiniGL here. For example, there's the `Map` class, which can help you with viewports and grids; the other kinds of movements provided by `Movement`, like `move_carrying`, that will make an object behave like an elevator; The many other options in the constructors for `Button` and `TextField`, as well as the other out-of-the-box user controls (`ToggleButton`, `ProgressBar` and `DropDownList`)... Moral of the story: you will have to explore and experiment, guided by the documentation, in order to take full advantage of MiniGl. However, if that sounds too complicated, I will gladly give you a hand, just let me know (victordavidsantos@gmail.com)! ;)
+
+Good bye, and good coding!
