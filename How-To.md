@@ -283,11 +283,11 @@ Test the game and you will be amazed by how the text distributes on the screen! 
 For `write_line`, you can specify the color and alpha of the text, as well as two possible effects: shadow and border. The following two lines will draw a white text with a red border and a blue text with a partially transparent black shadow:
 
 ```ruby
-@th.write_line 'Border', 0, 0, :left, 0xffffff, :border, 0xff0000, 2
-@th.write_line 'Shadow', 0, 50, :left, 0x0000ff, :shadow, 0, 3, 0x80
+@th.write_line 'Border', 0, 0, :left, 0xffffff, 255, :border, 0xff0000, 2
+@th.write_line 'Shadow', 0, 50, :left, 0x0000ff, 255, :shadow, 0, 3, 0x80
 ```
 
-The sixth argument is the effect type; the seventh is the effect color; the eighth is the effect size (i.e., the thickness of the border or the distance between the text and the shadow); finally, the ninth is the opacity of the border or shadow. The tenth argument will be the text opacity.
+The sixth argument is the text opacity, only included here so we could "reach" the parameters that define the effect: the seventh argument is the effect type; the eighth is the effect color; the ninth is the effect size (i.e., the thickness of the border or the distance between the text and the shadow); finally, the tenth is the opacity of the border or shadow.
 
 For `write_breaking`, for now, you can't specify effects, but you can specify the color and opacity of the text, via the sixth and seventh arguments. The fourth parameter of this method is the maximum width for the lines.
 
