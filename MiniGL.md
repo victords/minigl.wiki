@@ -1,4 +1,4 @@
-Welcome to the MiniGL wiki! MiniGL is a minimal **2D Game** Library, available as a Ruby gem, and built on
+MiniGL is a minimal **2D Game** Library, available as a Ruby gem, and built on
 top of the [Gosu](http://www.libgosu.org/) gem.
 
 It provides the following features:
