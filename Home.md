@@ -26,7 +26,7 @@ After installing the Gosu dependencies, you can just `gem install minigl`.
 MiniGL is now available under two main versions.
 For the latest version, you can use the [official tutorial](How-To).
 For the 1.x series, use the [old tutorial](How-To-(MiniGL-1.x)).
-Furthermore, here is an [**unofficial** tutorial(Unofficial-Tutorial) covering the latest MiniGL example files.
+Furthermore, here is an [**unofficial** tutorial](Unofficial-Tutorial) covering the latest MiniGL example files.
 
 ## Documentation
 
