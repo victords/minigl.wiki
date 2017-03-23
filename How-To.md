@@ -440,7 +440,7 @@ With the amazingly short code above, you will create a moving object that moves 
 
 * The constructor for `GameObject` will accept some additional parameters, the first of them being `img_gap`, which must be a `Vector` indicating the x and y offsets between the physical object and the position where its image should be drawn. This becomes useful when the object has a sophisticated image, which can't be well approximated by a rectangle. This is also more well explained visually:
 
-![Image gap](https://dl.dropboxusercontent.com/u/67974905/drawing.png)
+![Image gap](https://www.dropbox.com/s/vsb4wae3a3x8hkb/drawing.png?dl=0)
 
 * The next additional parameters are `sprite_cols` and `sprite_rows`, which work the same as in `Sprite`.
 * The obstacles in the example are using the `Block` class. It is another class that supports movement, but has a way simpler structure, because it is intended to be just a block, not an animated object. It doesn't even have an image associated to it (although I've been thinking of adding image support to it as well).
