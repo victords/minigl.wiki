@@ -15,7 +15,7 @@ features separatedly. This page will cover the following:
   * Maps
   * Threading
 
-##</a>Basic Structure
+## <a name="basic-structure">Basic Structure</a>
 
 To build a game with MiniGL, you must create a class which inherits from `MiniGL::GameWindow` and implement the following methods:
 
